@@ -1,0 +1,10 @@
+let score=5;
+console.log(score);
+score=10;
+console.log(score);
+score=20;
+console.log(score);
+score=50;
+console.log(score);
+score=100;
+console.log(score);

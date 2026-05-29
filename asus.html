@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Rocket UI</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#040404;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Animated Background */
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at 20% 20%, #00d9ff22 0%, transparent 25%),
+    radial-gradient(circle at 80% 30%, #ff00cc22 0%, transparent 25%),
+    radial-gradient(circle at 50% 80%, #ffee0022 0%, transparent 25%);
+    animation:bgAnim 10s linear infinite alternate;
+}
+
+/* Main Box */
+.logo-box{
+    position:relative;
+    width:500px;
+    height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Outer Neon Aura */
+.aura{
+    position:absolute;
+    width:380px;
+    height:380px;
+    border-radius:50%;
+
+    background:conic-gradient(
+        #ff0000,
+        #ff8800,
+        #ffee00,
+        #00ff88,
+        #00d9ff,
+        #0044ff,
+        #7a00ff,
+        #ff00cc,
+        #ff0000
+    );
+
+    filter:blur(65px);
+    opacity:0.8;
+
+    animation:
+    rotate 7s linear infinite,
+    pulse 4s ease-in-out infinite;
+}
+
+/* Main RGB Ring */
+.ring{
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+
+    background:conic-gradient(
+        #ff0000,
+        #ff8800,
+        #ffee00,
+        #00ff66,
+        #00d9ff,
+        #0044ff,
+        #7a00ff,
+        #ff00cc,
+        #ff0000
+    );
+
+    animation:
+    rotate 4s linear infinite,
+    pulse 2s ease-in-out infinite;
+
+    box-shadow:
+    0 0 20px #ffffff33,
+    0 0 50px #ff00cc88,
+    0 0 100px #00d9ff88;
+}
+
+/* Inner Circle */
+.ring::before{
+    content:"";
+    position:absolute;
+    inset:16px;
+    border-radius:50%;
+    background:rgba(5,5,5,0.95);
+    backdrop-filter:blur(12px);
+    z-index:2;
+}
+
+/* Orbit */
+.orbit{
+    position:absolute;
+    width:340px;
+    height:340px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.08);
+
+    animation:rotateReverse 12s linear infinite;
+}
+
+/* Orbit Dot */
+.orbit::before{
+    content:"";
+    position:absolute;
+    top:-8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:15px;
+    height:15px;
+    border-radius:50%;
+
+    background:#00e1ff;
+
+    box-shadow:
+    0 0 10px #00e1ff,
+    0 0 20px #00e1ff,
+    0 0 40px #00e1ff;
+}
+
+/* Text */
+.content{
+    position:relative;
+    z-index:10;
+    text-align:center;
+}
+
+/* Main Brand */
+.brand{
+    font-size:60px;
+    font-weight:900;
+    letter-spacing:4px;
+
+    background:linear-gradient(
+        90deg,
+        #ff0000,
+        #ff8800,
+        #ffee00,
+        #00ff88,
+        #00d9ff,
+        #7a5cff,
+        #ff00cc
+    );
+
+    background-size:500%;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:textFlow 4s linear infinite;
+}
+
+/* Subtitle */
+.sub{
+    margin-top:12px;
+    color:#d9d9d9;
+    font-size:15px;
+    letter-spacing:8px;
+}
+
+/* Floating Glow Particles */
+.particle{
+    position:absolute;
+    border-radius:50%;
+    animation:float 5s linear infinite;
+}
+
+/* Individual Particles */
+.p1{
+    width:16px;
+    height:16px;
+    top:12%;
+    left:18%;
+    background:#00e1ff;
+    box-shadow:0 0 20px #00e1ff;
+}
+
+.p2{
+    width:12px;
+    height:12px;
+    bottom:15%;
+    right:18%;
+    background:#ff00cc;
+    box-shadow:0 0 20px #ff00cc;
+    animation-delay:1s;
+}
+
+.p3{
+    width:14px;
+    height:14px;
+    top:18%;
+    right:14%;
+    background:#ffee00;
+    box-shadow:0 0 20px #ffee00;
+    animation-delay:2s;
+}
+
+.p4{
+    width:10px;
+    height:10px;
+    bottom:20%;
+    left:15%;
+    background:#00ff88;
+    box-shadow:0 0 20px #00ff88;
+    animation-delay:3s;
+}
+
+/* CENTER GLOW */
+.center-glow{
+    position:absolute;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:radial-gradient(circle,#ffffff22,transparent 70%);
+    z-index:1;
+}
+
+/* Animations */
+
+@keyframes rotate{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes rotateReverse{
+    100%{
+        transform:rotate(-360deg);
+    }
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+@keyframes textFlow{
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:500%;
+    }
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px) scale(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-160px) scale(0);
+        opacity:0;
+    }
+}
+
+@keyframes bgAnim{
+    100%{
+        transform:scale(1.1) rotate(5deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="logo-box">
+
+    <div class="aura"></div>
+
+    <div class="orbit"></div>
+
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+
+    <div class="ring"></div>
+
+    <div class="center-glow"></div>
+
+    <div class="content">
+        <div class="brand">ROCKET</div>
+        <div class="sub">FUTURE ENGINE</div>
+    </div>
+
+</div>
+
+</body>
+</html>

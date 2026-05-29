@@ -1,0 +1,15 @@
+let username = "Asika";
+let password = "41424";
+
+let inputUsername = "Asika";
+let inputPassword = "41424";
+
+if (inputUsername === username && inputPassword === password) {
+    console.log("Login Success");
+} 
+else if (inputUsername === username && inputPassword !== password) {
+    console.log("Wrong Password");
+} 
+else {
+    console.log("User Not Found");
+}

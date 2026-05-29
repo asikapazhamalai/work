@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natural Website</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#333;
+      line-height:1.6;
+    }
+
+    header{
+      background:#222;
+      color:white;
+      padding:20px;
+      text-align:center;
+    }
+
+    nav{
+      background:#444;
+      padding:10px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      justify-content:center;
+    }
+
+    nav ul li{
+      margin:0 15px;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    main{
+      display:flex;
+      padding:20px;
+      gap:20px;
+    }
+
+    section{
+      flex:3;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+    }
+
+    aside{
+      flex:1;
+      background:#ddd;
+      padding:20px;
+      border-radius:10px;
+    }
+
+    article{
+      margin-bottom:20px;
+      padding-bottom:15px;
+      border-bottom:1px solid #ccc;
+    }
+
+    img{
+      width:100%;
+      border-radius:10px;
+      margin-top:10px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:15px;
+    }
+
+    table, th, td{
+      border:1px solid black;
+    }
+
+    th, td{
+      padding:10px;
+      text-align:center;
+    }
+
+    form{
+      margin-top:20px;
+    }
+
+    input, textarea, select, button{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+    }
+
+    button{
+      background:#222;
+      color:white;
+      border:none;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#555;
+    }
+
+    footer{
+      background:#222;
+      color:white;
+      text-align:center;
+      padding:15px;
+      margin-top:20px;
+    }
+
+    canvas{
+      border:2px solid black;
+      margin-top:15px;
+      background:white;
+    }
+
+    .highlight{
+      color:crimson;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>My Natural Website</h1>
+    <p>HTML CSS JavaScript Full Demo</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section>
+
+      <article>
+        <h2>About Website</h2>
+        <p>
+          This is a <span class="highlight">complete frontend demo</span>
+          using HTML, CSS and JavaScript.
+        </p>
+
+        <figure>
+          <img src="https://picsum.photos/700/300" alt="Nature">
+          <figcaption>Beautiful Nature Image</figcaption>
+        </figure>
+      </article>
+
+      <article>
+        <h2>Student Table</h2>
+
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Mark</th>
+          </tr>
+
+          <tr>
+            <td>Asika</td>
+            <td>CS</td>
+            <td>90</td>
+          </tr>
+
+          <tr>
+            <td></td>
+            <td>ECE</td>
+            <td>88</td>
+          </tr>
+        </table>
+      </article>
+
+      <article>
+        <h2>Contact Form</h2>
+
+        <form id="myForm">
+
+          <label>Name</label>
+          <input type="text" id="name" required>
+
+          <label>Email</label>
+          <input type="email" required>
+
+          <label>Department</label>
+          <select>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>MECH</option>
+          </select>
+
+          <label>Message</label>
+          <textarea rows="5"></textarea>
+
+          <button type="submit">Submit</button>
+        </form>
+
+        <p id="result"></p>
+      </article>
+
+      <article>
+        <h2>Audio & Video</h2>
+
+        <audio controls>
+          <source src="" type="audio/mp3">
+        </audio>
+
+        <br><br>
+
+        <video width="100%" controls>
+          <source src="" type="video/mp4">
+        </video>
+      </article>
+
+      <article>
+        <h2>Canvas Drawing</h2>
+
+        <canvas id="myCanvas" width="400" height="150"></canvas>
+      </article>
+
+      <details>
+        <summary>Click to View More</summary>
+        <p>
+          HTML provides many semantic tags to create natural websites.
+        </p>
+      </details>
+
+    </section>
+
+    <aside>
+      <h3>Sidebar</h3>
+
+      <ul>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+      </ul>
+
+      <hr>
+
+      <h4>Quote</h4>
+
+      <blockquote>
+        "Practice makes perfect."
+      </blockquote>
+
+      <progress value="80" max="100"></progress>
+
+      <br><br>
+
+      <meter value="0.7">70%</meter>
+    </aside>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Website | All Rights Reserved</p>
+  </footer>
+
+  <script>
+
+    // Form Submit
+
+    document.getElementById("myForm")
+    .addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      let name =
+      document.getElementById("name").value;
+
+      document.getElementById("result")
+      .innerHTML =
+      "Thank You " + name + "!";
+    });
+
+
+    // Canvas Drawing
+
+    let canvas =
+    document.getElementById("myCanvas");
+
+    let ctx =
+    canvas.getContext("2d");
+
+    ctx.fillStyle = "blue";
+
+    ctx.fillRect(20,20,120,60);
+
+    ctx.font = "20px Arial";
+
+    ctx.fillStyle = "white";
+
+    ctx.fillText("Canvas",35,55);
+
+  </script>
+
+</body>
+</html>

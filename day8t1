@@ -1,0 +1,25 @@
+let num = 25;
+console.log("Prime numbers:");
+for(let i = 2; i < num; i++) {
+    let prime = true;
+    for(let j = 2; j < i; j++) {
+        if(i % j == 0) {
+            prime = false;
+        }
+    }
+    if(prime) {
+        console.log(i);
+    }
+}
+let count = 0;
+for(let i = 1; i <= num; i++) {
+    if(num % i == 0) {
+        count++;
+    }
+}
+if(count == 2) {
+    console.log(num + " is Prime");
+}
+else{
+    console.log(num + " is Composite");
+}

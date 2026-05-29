@@ -1,0 +1,26 @@
+let cartAmount = 50000;
+let hasCoupon = true;
+let isPremiumMember = true;
+
+let discount = 0;
+
+if (cartAmount > 3000) {
+
+    discount = cartAmount * 0.10;
+
+    if (hasCoupon) {
+        discount += cartAmount * 0.05;
+
+        if (isPremiumMember) {
+            discount += cartAmount * 0.05;
+        }
+    }
+
+    let finalAmount = cartAmount - discount;
+
+    console.log("Total Discount: ₹" + discount);
+    console.log("Final Payable Amount: ₹" + finalAmount);
+
+} else {
+    console.log("No discount available");
+}
